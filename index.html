@@ -9,6 +9,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Spyro Studio" />
   <meta property="og:title" content="Spyro Studio - Free Local AI Coding Agent for Windows" />
@@ -80,6 +83,7 @@
 
   <main id="main">
     <section class="hero">
+      <canvas id="hero3d" aria-hidden="true"></canvas>
       <div class="wrap">
         <span class="kicker">Free · Local · Windows</span>
         <h1>One local AI agent that <span class="hi">researches, builds and automates.</span></h1>
@@ -169,6 +173,69 @@
           <figure class="shot"><img src="assets/spyro-connectors-mcp.jpg" alt="Spyro Studio connectors panel showing n8n, GitHub, Context7 and MCP support" width="1366" height="768" loading="lazy" /><figcaption>Connectors &amp; MCP - n8n, GitHub, Context7, custom servers.</figcaption></figure>
           <figure class="shot"><img src="assets/spyro-excel-spreadsheets.jpg" alt="Spyro Studio generating an Excel spreadsheet with live XLSX preview" width="1366" height="768" loading="lazy" /><figcaption>Spreadsheets with live XLSX preview.</figcaption></figure>
           <figure class="shot"><img src="assets/spyro-ai-providers.jpg" alt="Spyro Studio AI provider settings with 12+ providers and free tiers" width="1366" height="768" loading="lazy" /><figcaption>12+ AI providers - free tiers included.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Watch it work</h2>
+          <p>An interactive tour of the app - no install. Build, preview, deploy, spreadsheets and a WhatsApp sales agent.</p>
+        </div>
+        <div class="theater" data-demo>
+          <div class="theater-top">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="theater-title">Spyro Studio - interactive demo</span>
+            <span class="tag">DEMO</span>
+          </div>
+          <div class="theater-screen">
+            <aside class="demo-chat">
+              <div class="demo-chat-head"><span class="dot"></span> Chat</div>
+              <div class="demo-log" data-demo-log></div>
+              <div class="demo-input"><span data-demo-typed></span><span class="caret"></span></div>
+            </aside>
+            <div class="demo-stage" data-demo-stage>
+              <div class="demo-pane" data-pane="code">
+                <div class="pane-bar"><span data-demo-file>server/api.ts</span></div>
+                <pre class="demo-code" data-demo-code></pre>
+              </div>
+              <div class="demo-pane" data-pane="preview">
+                <div class="mini-browser">
+                  <div class="mini-bar">
+                    <span class="dots"><i></i><i></i><i></i></span>
+                    <span class="mini-url" data-demo-url>localhost:5173</span>
+                    <span class="mini-deploy" data-demo-deploy>Deploy</span>
+                  </div>
+                  <div class="mini-app" data-demo-app></div>
+                </div>
+              </div>
+              <div class="demo-pane" data-pane="sheet">
+                <div class="sheet-toolbar"><span>demo-sales.xlsx</span><span class="mini-deploy" data-demo-export>Export XLSX</span></div>
+                <div class="sheet-wrap"><table class="sheet" data-demo-sheet></table></div>
+                <div class="toast" data-demo-toast>demo-sales.xlsx exported</div>
+              </div>
+              <div class="demo-pane" data-pane="phone">
+                <div class="phone">
+                  <div class="phone-notch"></div>
+                  <div class="wa-head"><span class="wa-avatar">S</span><span><strong>Spyro Sales</strong><small>online</small></span></div>
+                  <div class="wa-chat" data-demo-wa></div>
+                  <div class="wa-qr" data-demo-qr>
+                    <div class="qr-grid" data-demo-qr-grid></div>
+                    <div class="qr-scan"></div>
+                    <p>Scan to link WhatsApp</p>
+                  </div>
+                  <div class="wa-badge" data-demo-badge>1 sale · KSh 2,400</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="theater-controls">
+            <button class="chip-btn" type="button" data-scene="build">Build an app</button>
+            <button class="chip-btn" type="button" data-scene="sheet">Spreadsheet</button>
+            <button class="chip-btn" type="button" data-scene="wa">WhatsApp agent</button>
+            <button class="chip-btn play" type="button" data-play aria-label="Pause the demo">❚❚</button>
+          </div>
         </div>
       </div>
     </section>
@@ -289,6 +356,9 @@
       </div>
     </div>
   </footer>
+  <script src="fx.js" defer></script>
+  <script src="demo.js" defer></script>
   <script src="i18n.js" defer></script>
+  <script type="module" src="hero3d.js"></script>
 </body>
 </html>
