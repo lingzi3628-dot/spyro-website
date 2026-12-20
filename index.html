@@ -7,17 +7,18 @@
   <meta name="description" content="Spyro Studio is a free, local AI agent for Windows that builds full-stack apps, 3D websites, documents and automations from one prompt. Bring your own model - no subscription." />
   <link rel="canonical" href="https://lingzi3628-dot.github.io/spyro-website/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Spyro Studio" />
   <meta property="og:title" content="Spyro Studio - Free Local AI Coding Agent for Windows" />
   <meta property="og:description" content="One local AI agent that researches, builds and automates. Free, private, bring your own model." />
   <meta property="og:url" content="https://lingzi3628-dot.github.io/spyro-website/" />
-  <meta property="og:image" content="https://lingzi3628-dot.github.io/spyro-website/assets/spyro-one-prompt-to-app.jpg" />
+  <meta property="og:image" content="https://lingzi3628-dot.github.io/spyro-website/assets/spyro-social-1200x630.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spyro Studio - Free Local AI Coding Agent" />
   <meta name="twitter:description" content="One local AI agent that researches, builds and automates. Free, private, bring your own model." />
-  <meta name="twitter:image" content="https://lingzi3628-dot.github.io/spyro-website/assets/spyro-one-prompt-to-app.jpg" />
+  <meta name="twitter:image" content="https://lingzi3628-dot.github.io/spyro-website/assets/spyro-social-1200x630.png" />
   <meta name="theme-color" content="#0e1014" />
   <script type="application/ld+json">
   {
@@ -35,13 +36,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "developerling",
+    "description": "developerling is a software company based in Kenya (KE) that makes Spyro Studio, a free AI coding agent for Windows.",
+    "address": { "@type": "PostalAddress", "addressCountry": "KE" },
+    "url": "https://lingzi3628-dot.github.io/spyro-website/",
+    "sameAs": ["https://github.com/babysevenorg-bit/spyroDTa"],
+    "brand": { "@type": "Brand", "name": "Spyro Studio" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Is Spyro Studio free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Spyro Studio is free to install and use. You can use free model tiers or connect your own paid API key." } },
       { "@type": "Question", "name": "Does Spyro run in the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "No. Spyro runs locally on your Windows computer. Your files stay on your machine; only the prompts you send go to the AI model provider you choose." } },
       { "@type": "Question", "name": "Do I need an API key?", "acceptedAnswer": { "@type": "Answer", "text": "To chat with a model, yes - a free or paid key from a supported provider such as NVIDIA NIM, OpenRouter, Groq or Ollama (local models)." } },
       { "@type": "Question", "name": "Can it build full-stack apps?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It scaffolds from templates (Next.js + shadcn/ui, full-stack realtime, React + Vite, Phaser), installs dependencies, runs the app and verifies it in a built-in preview browser." } },
-      { "@type": "Question", "name": "Which Windows versions are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 (1809 or later) and Windows 11, 64-bit." } }
+      { "@type": "Question", "name": "Which Windows versions are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 (1809 or later) and Windows 11, 64-bit." } },
+      { "@type": "Question", "name": "How is Spyro different from Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Claude Code starts at $17/mo and Cursor at $20/mo. Spyro is free, works with any model including local ones, and builds, runs and previews the app in the same chat." } },
+      { "@type": "Question", "name": "Can I run Spyro with local models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add Ollama as a provider and your code and prompts never leave your machine." } }
     ]
   }
   </script>
@@ -56,6 +71,7 @@
         <a href="features.html">Features</a>
         <a href="screenshots.html">Screenshots</a>
         <a href="docs.html">Docs</a>
+        <a href="compare.html">Compare</a>
         <a href="download.html">Download</a>
         <a class="nav-cta" href="download.html">Get started</a>
       </nav>
@@ -78,8 +94,9 @@
         <div class="trust">
           <span>Runs locally</span>
           <span>Your files stay on your machine</span>
-          <span>Free - no subscription</span>
+          <span>Free forever - no subscription</span>
           <span>Bring your own model</span>
+          <span>On the Microsoft Store</span>
         </div>
       </div>
     </section>
@@ -175,6 +192,23 @@
       </div>
     </section>
 
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Free vs $10-200 a month</h2>
+          <p>AI coding agents now start around $10-20/mo and climb to $200 - plus usage caps and credits. Spyro is free: you only pay your model provider, or nothing with local models.</p>
+        </div>
+        <div class="chips">
+          <span class="chip"><strong>Claude Code</strong> - from $17/mo</span>
+          <span class="chip"><strong>Cursor</strong> - Pro $20/mo</span>
+          <span class="chip"><strong>Copilot</strong> - Pro $10/mo</span>
+          <span class="chip"><strong>Lovable / Replit / Bolt</strong> - ~$20-30/mo</span>
+          <span class="chip"><strong>Spyro Studio</strong> - $0 + your model</span>
+        </div>
+        <p style="margin-top:22px"><a class="btn" href="compare.html">See the full comparison</a></p>
+      </div>
+    </section>
+
     <section class="faq">
       <div class="wrap">
         <div class="section-head"><h2>Questions</h2></div>
@@ -198,6 +232,14 @@
           <summary>Where do I get it?</summary>
           <p>From the <a href="download.html">download page</a> - Microsoft Store or the Windows installer.</p>
         </details>
+        <details>
+          <summary>How is Spyro different from Claude Code or Cursor?</summary>
+          <p>They are strong paid tools - Claude Code starts at $17/mo and Cursor at $20/mo. Spyro is free, works with any model (including local ones), and builds, runs and previews the app in the same chat. <a href="compare.html">Full comparison →</a></p>
+        </details>
+        <details>
+          <summary>Can I run it with local models?</summary>
+          <p>Yes - add Ollama as a provider and your code and prompts never leave your machine.</p>
+        </details>
       </div>
     </section>
 
@@ -220,12 +262,13 @@
       <div class="foot-grid">
         <div class="foot-brand">
           <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="26" height="26" /> Spyro Studio</a>
-          <p>Free, local AI agent for research, building and automation. Made by developerling.</p>
+          <p>Free, local AI agent for research, building and automation. Made by developerling in Kenya.</p>
         </div>
         <div>
           <h4>Product</h4>
           <a href="features.html">Features</a>
           <a href="screenshots.html">Screenshots</a>
+          <a href="compare.html">Compare</a>
           <a href="download.html">Download</a>
         </div>
         <div>
@@ -241,7 +284,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 developerling. Spyro Studio.</span>
+        <span>© 2026 developerling · Made in Kenya (KE) · <a href="about.html">About</a></span>
         <span>Windows 10/11 · 64-bit</span>
       </div>
     </div>

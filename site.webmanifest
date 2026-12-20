@@ -1,0 +1,13 @@
+{
+  "name": "Spyro Studio - Free Local AI Coding Agent",
+  "short_name": "Spyro",
+  "description": "Free local AI agent for Windows that builds, runs and previews apps. Made in Kenya by developerling.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

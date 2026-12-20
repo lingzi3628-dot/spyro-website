@@ -7,6 +7,7 @@
     "Features": "Vipengele",
     "Screenshots": "Picha za skrini",
     "Docs": "Nyaraka",
+    "Compare": "Linganisha",
     "Download": "Pakua",
     "Get started": "Anza sasa",
     // hero
@@ -18,7 +19,7 @@
     "Read the docs": "Soma nyaraka",
     "Runs locally": "Inaendeshwa kwenye kifaa chako",
     "Your files stay on your machine": "Faili zako zinabaki kwenye kompyuta yako",
-    "Free - no subscription": "Bure - hakuna usajili",
+    "Free forever - no subscription": "Bure milele - hakuna usajili",
     "Bring your own model": "Leta modeli yako mwenyewe",
     // sections
     "Four things it does well": "Mambo manne inayofanya vizuri",
@@ -50,8 +51,9 @@
     "Legal": "Sheria",
     "Privacy policy": "Sera ya faragha",
     "Terms of use": "Masharti ya matumizi",
-    "Free, local AI agent for research, building and automation. Made by developerling.":
-      "Wakala wa AI wa bure na wa ndani kwa utafiti, ujenzi na otomesheni. Imefanywa na developerling."
+    "Free, local AI agent for research, building and automation. Made by developerling in Kenya.":
+      "Wakala wa AI wa bure na wa ndani kwa utafiti, ujenzi na otomesheni. Imefanywa na developerling nchini Kenya.",
+    "About": "Kuhusu"
   };
   var DICTS = { sw: SW };
 
