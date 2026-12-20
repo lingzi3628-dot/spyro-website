@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation - Spyro Studio</title>
+  <meta name="description" content="Spyro Studio documentation: install, quickstart, AI providers, templates, skills, MCP connectors, the local Sandbox API, preview and troubleshooting." />
+  <link rel="canonical" href="https://lingzi3628-dot.github.io/spyro-website/docs.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Documentation - Spyro Studio" />
+  <meta property="og:description" content="Install, quickstart, providers, templates, skills, MCP, Sandbox API and troubleshooting." />
+  <meta property="og:url" content="https://lingzi3628-dot.github.io/spyro-website/docs.html" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="26" height="26" /> Spyro Studio</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="docs.html">Docs</a>
+        <a href="download.html">Download</a>
+        <a class="nav-cta" href="download.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs">
+    <nav class="docs-nav" aria-label="Documentation">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#providers">AI providers</a>
+      <a href="#workflow">How a build works</a>
+      <a href="#templates">Templates</a>
+      <a href="#skills">Skills</a>
+      <a href="#connectors">Connectors &amp; MCP</a>
+      <a href="#sandbox">Sandbox API</a>
+      <a href="#preview">Preview</a>
+      <a href="#faq">FAQ &amp; troubleshooting</a>
+    </nav>
+
+    <article>
+      <h1>Documentation</h1>
+      <p class="muted">Everything you need to install Spyro Studio and get your first project running.</p>
+
+      <h2 id="quickstart">Quickstart</h2>
+      <ol>
+        <li><a href="download.html">Download</a> from the Microsoft Store or the Windows installer and open Spyro Studio.</li>
+        <li>Choose a model provider (Settings → Models &amp; API) and paste an API key - or pick a free tier such as NVIDIA NIM, OpenRouter free models or Groq. Local models work through Ollama.</li>
+        <li>Type what you want in the chat: <em>"Build me a todo app with a dashboard"</em>.</li>
+        <li>Watch it plan, write the code, run commands and open the preview.</li>
+      </ol>
+      <div class="note">Tip: describe the goal, not the steps. Spyro reads your project, runs checks and asks only when something is truly missing.</div>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>Windows 10 (1809+) or Windows 11, 64-bit</li>
+        <li>4 GB RAM minimum, 8 GB recommended</li>
+        <li>Internet for hosted model providers (not needed with local models)</li>
+        <li>No account required - bring your own provider key</li>
+      </ul>
+
+      <h2 id="providers">AI providers</h2>
+      <p>Spyro is provider-agnostic. In Settings → Models &amp; API you can pick any OpenAI-compatible provider:</p>
+      <ul>
+        <li><strong>Free tiers:</strong> NVIDIA NIM, OpenRouter (free models), Groq, Cerebras, GLM/Zhipu, Pollinations</li>
+        <li><strong>Paid:</strong> OpenAI, Anthropic-compatible gateways, Together AI, Mistral, DeepSeek and others</li>
+        <li><strong>Local:</strong> Ollama and any OpenAI-compatible local server</li>
+      </ul>
+      <p>Keys are stored locally on your machine and are only sent to the provider they belong to.</p>
+
+      <h2 id="workflow">How a build works</h2>
+      <ol>
+        <li><strong>Plan:</strong> the request becomes a scoped MVP - features, data model, pages.</li>
+        <li><strong>Scaffold:</strong> a template creates the foundation (framework, UI kit, database).</li>
+        <li><strong>Build:</strong> the agent writes code in vertical slices - database, API, UI.</li>
+        <li><strong>Run &amp; verify:</strong> it installs dependencies, starts the app on a free port and checks it in the preview browser.</li>
+        <li><strong>Report:</strong> what was built, how to run it, what wasn't verified.</li>
+      </ol>
+
+      <h2 id="templates">Templates</h2>
+      <p>Ask for a project type and Spyro scaffolds from a template instead of writing everything from scratch:</p>
+      <ul>
+        <li><strong>Next.js App</strong> - Next.js 16, Tailwind v4, 48 shadcn/ui components, Prisma + SQLite</li>
+        <li><strong>Full-stack Realtime</strong> - Express + SQLite + JWT + WebSocket API, Vite + React client</li>
+        <li><strong>React + Vite</strong>, <strong>Expo mobile</strong>, <strong>Express API</strong>, <strong>Python CLI</strong></li>
+        <li><strong>Phaser game</strong> - playable browser game starter</li>
+      </ul>
+
+      <h2 id="skills">Skills</h2>
+      <p>Skills are reusable procedures the agent loads when a task matches - frontend design, 3D web (Three.js), full-stack workflows, testing, and hundreds more. You can add your own in <code>.claude/skills/&lt;name&gt;/SKILL.md</code> in your project or in your user folder.</p>
+
+      <h2 id="connectors">Connectors &amp; MCP</h2>
+      <p>Settings → Connectors manages the tools Spyro can use. Built-ins include web research and n8n workflows; you can add any MCP server (GitHub, Context7, browser tools, databases...) and Spyro can install MCP plugins on request.</p>
+
+      <h2 id="sandbox">Sandbox API</h2>
+      <p>A local, OpenAI-compatible API that lets apps and chatbots you build use Spyro as their AI backend. Create a key in Settings → Sandbox API, then call:</p>
+      <pre><code>POST http://127.0.0.1:8791/api/sandbox/chat
+Authorization: Bearer spyro_web_...
+Content-Type: application/json
+
+{ "messages": [{ "role": "user", "content": "Hello!" }] }</code></pre>
+      <p>Web SDK keys are model-only (no tools) - safe for local browser apps. Agent keys can use local tools, subject to limits. Full contract: <code>docs/spyro-sandbox-api.md</code> in the repository.</p>
+
+      <h2 id="preview">Preview</h2>
+      <p>The preview panel is a browser inside Spyro with a real address bar. It shows static files served by Spyro, and any local dev server URL you open. For Vite/Next projects always use the dev-server URL - raw entry files need the framework's build step.</p>
+
+      <h2 id="faq">FAQ &amp; troubleshooting</h2>
+      <h3>The app says the server is not reachable</h3>
+      <p>Make sure Spyro is running and nothing else is using its port. Restart from the app shortcut, then reload the window.</p>
+      <h3>A dependency install looks stuck</h3>
+      <p>Large installs (Next.js, Prisma) can take 10-20 minutes on a slow connection. Let it finish - the agent waits and checks the log instead of restarting it.</p>
+      <h3>The preview shows an error instead of my app</h3>
+      <p>If you opened an <code>index.html</code> of a Vite/Next project, open the dev-server URL instead (for example <code>http://localhost:5174</code>).</p>
+      <h3>Which models are free?</h3>
+      <p>NVIDIA NIM, OpenRouter free models, Groq and local Ollama. Free models have rate limits - pick a bigger model for complex builds.</p>
+      <h3>Where are my files?</h3>
+      <p>In the project folder you opened. Nothing is uploaded to us - Spyro has no server that stores your work.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="26" height="26" /> Spyro Studio</a>
+          <p>Free, local AI agent for research, building and automation. Made by developerling.</p>
+        </div>
+        <div><h4>Product</h4><a href="features.html">Features</a><a href="screenshots.html">Screenshots</a><a href="download.html">Download</a></div>
+        <div><h4>Resources</h4><a href="docs.html">Documentation</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/babysevenorg-bit/spyroDTa">GitHub</a></div>
+        <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 developerling. Spyro Studio.</span><span>Windows 10/11 · 64-bit</span></div>
+    </div>
+  </footer>
+</body>
+</html>

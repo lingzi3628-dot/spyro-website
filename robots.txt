@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://lingzi3628-dot.github.io/spyro-website/sitemap.xml
